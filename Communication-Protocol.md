@@ -33,7 +33,7 @@ The (width) and (height) from "INFO String" are the width and height of fingerpr
 
 ## Command String
 
-### Register Fingerprint
+### 1. Register Fingerprint
 
 Command string: ``<C>RegisterFingerprint</C>``
 
@@ -53,3 +53,17 @@ register more fingerprints one by one up to 24 fingerprints at most, each one ne
 
 User can reset Device at any time when the registered fingerprint ID is stored. 
 
+### 2. Register One Fingerprint
+
+<b>Command string:</b>
+
+``<C>RegisterOneFp=xxx</C>``
+
+"xxx" is the index to register fingerprint, and index 0 means the first registered fingerprint.
+Host requests Device to register one fingerprint, it will overwrite the stored registered
+fingerprint with the same index. Each registration needs to enroll 3 times to do it.
+
+<b>Device 's response:</b>
+
+1. Device outputs fingerprint enroll and remove instructions to user
+2. Return FINISHED_String when registration is complete, return FAIL_String if enroll is not well enough
