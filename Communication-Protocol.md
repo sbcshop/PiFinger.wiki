@@ -30,3 +30,26 @@ Host sends command string to Device, all the command string is enclosed by `<C>`
 * INFO_String: ``<R>W=(width),H=(height)</R>``
 
 The (width) and (height) from "INFO String" are the width and height of fingerprint image dimension.
+
+## Command String
+
+### Register Fingerprint
+
+Command string: ``<C>RegisterFingerprint</C>``
+
+Host requests Device to register fingerprint, it will overwrite the stored registered fingerprint. It will
+register more fingerprints one by one up to 24 fingerprints at most, each one needs to enroll 3 times to do it.
+
+<b> Basic response string: </b>
+
+* OK_String: ``<R>OK</R>``
+* NG_String: ``<R>NG</R>``
+
+<b> Device 's response: </b>
+
+1. Return OK_String
+2. Device outputs fingerprint enroll and remove instructions to user
+3. Return FINISHED_String when registration is complete
+
+User can reset Device at any time when the registered fingerprint ID is stored. 
+
