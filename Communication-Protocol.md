@@ -1,0 +1,31 @@
+The default communication is UART(Serial), with also Micro USB type B supported. The default
+configuration parameters of PiFinger UART is as follow:
+
+* Baud rate: 115200
+* Parity: NO
+* Data bits: 8
+* Stop bit: 1
+
+Can be changed to:
+Baud rate: 9600 / 19200 / 38400 / 57600 / 115200
+Parity: NO
+Data bits: 8
+Stop bit: 1
+
+## Protocol Format
+
+The communication protocol format is in simply string form and it is case-sensitive.
+Host sends command string to Device, all the command string is enclosed by `<C>` and
+`</C>`, and Device responds with string enclosed by `<R>` and `</R>`.
+
+#### Basic response string:
+
+* OK_String: ``<R>OK</R>``
+* NG_String: ``<R>NG</R>``
+* FINISHED_String: ``<R>FINISHED</R>``
+* PASS_String: ``<R>PASS</R>``, ``<R>PASS_0</R>`` or ``<R>PASS_1</R>``
+* FAIL_String: ``<R>FAIL</R>``
+* OK_String: ``<R>OK</R>``
+* INFO_String: ``<R>W=(width),H=(height)</R>``
+
+The (width) and (height) from "INFO String" are the width and height of fingerprint image dimension.
