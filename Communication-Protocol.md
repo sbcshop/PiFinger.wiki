@@ -113,15 +113,26 @@ Device returns this value by ``<R>`` and ``</R>``, for example:
 ``<R>10<R>`` It means there are 10 registered fingerprints.
 
 ### 7. Set Baudrate
-Command string:
+Command string: ``<C>Baudrate=(baudrate)</C>``
 
-``<C>Baudrate=(baudrate)</C>``
-``<C>Baudrate=9600</C>`` <= Set baudrate as 9600,N,8,1
-``<C>Baudrate=19200</C>`` <= Set baudrate as 19200,N,8,1
-``<C>Baudrate=38400</C>`` <= Set baudrate as 38400,N,8,1
-``<C>Baudrate=57600</C>`` <= Set baudrate as 57600,N,8,1
-``<C>Baudrate=115200</C>`` <= Set baudrate as 115200,N,8,1
+* ``<C>Baudrate=9600</C>`` <= Set baudrate as 9600,N,8,1
+* ``<C>Baudrate=19200</C>`` <= Set baudrate as 19200,N,8,1
+* ``<C>Baudrate=38400</C>`` <= Set baudrate as 38400,N,8,1
+* ``<C>Baudrate=57600</C>`` <= Set baudrate as 57600,N,8,1
+* ``<C>Baudrate=115200</C>`` <= Set baudrate as 115200,N,8,1
+
 If the baud value is not supported, Device will have no response, for example, PiFinger will not respond to
 <C>Baudrate=20000</C>. If the setting value is supported, Device returns OK_String to change baudrate
-accordingly, and then Device will reset itself to run from beginning. Device will keep this new baudrate
-until being changed again.
+accordingly, and then Device will reset itself to run from beginning. Device will keep this new baudrate until being changed again.
+
+### 8. Clear Registered Fingerprint
+
+Command string: ``<C>ClearRegisteredFp</C>``
+
+Device clear all registered fingerprints and the returns OK_String.
+
+### 9. Clear One Fingerprint
+Command string: ``<C>ClearOneFp=xxx</C>``
+
+Device clear the registered fingerprint with index "xxx"(ID of registered Fingerprint) and the returns OK_String or FAIL_String. Index 0
+means the first registered fingerprint.
