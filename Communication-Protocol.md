@@ -80,4 +80,14 @@ String, otherwise it will act as below:
 If compare succeeds, it returns:
 ``<R>PASS_0</R>`` <= It matches with the first registered fingerprint.
 ``<R>PASS_1</R>`` <= It matches with the second registered fingerprint.
-And so on
+And so on.
+
+### 4. Query Fingerprint Information
+
+<b>Command string:</b> ``<C>FpImageInformation</C>``
+
+Host queries Device for the fingerprint image dimension, Device returns INFO_String, for example:
+``<R>W=300,H=600</R>``
+
+It means the fingerprint image is 300 pixels in width and 600 pixels in height. The image is a 8-bit gray
+image.
