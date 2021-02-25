@@ -101,3 +101,13 @@ support this command, otherwise it will respond as below:
 1. Return OK_String
 2. Device outputs fingerprint enroll and remove instructions to user
 3. Device enclose image binary data by <I> and </I> and send to Host
+
+### 6. Check Number of Registered Fingerprint
+
+Command string: ``<C>CheckRegisteredNo</C>``
+
+Device returns this value by ``<R>`` and ``</R>``, for example:
+
+``<R>0<R>`` It means there is no registered fingerprint.
+``<R>2<R>`` It means there are 2 registered fingerprints.
+``<R>10<R>`` It means there are 10 registered fingerprints.
