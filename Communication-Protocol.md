@@ -89,5 +89,15 @@ And so on.
 Host queries Device for the fingerprint image dimension, Device returns INFO_String, for example:
 ``<R>W=300,H=600</R>``
 
-It means the fingerprint image is 300 pixels in width and 600 pixels in height. The image is a 8-bit gray
-image.
+It means the fingerprint image is 300 pixels in width and 600 pixels in height. The image is a 8-bit gray image.
+
+### 5. Scan and Upload Fingerprint Image
+
+<b>Command string:</b> ``<C>ScanFpImage</C>``
+
+Host requests Device to scan fingerprint image and send to Host, Device returns NG_String if it does not
+support this command, otherwise it will respond as below:
+
+1. Return OK_String
+2. Device outputs fingerprint enroll and remove instructions to user
+3. Device enclose image binary data by <I> and </I> and send to Host
