@@ -6,11 +6,12 @@ configuration parameters of PiFinger UART is as follow:
 * Data bits: 8
 * Stop bit: 1
 
-Can be changed to:
-Baud rate: 9600 / 19200 / 38400 / 57600 / 115200
-Parity: NO
-Data bits: 8
-Stop bit: 1
+<b>Can be changed to:</b>
+
+* Baud rate: 9600 / 19200 / 38400 / 57600 / 115200
+* Parity: NO
+* Data bits: 8
+* Stop bit: 1
 
 ## Protocol Format
 
