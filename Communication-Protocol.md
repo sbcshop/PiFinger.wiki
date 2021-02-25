@@ -55,9 +55,7 @@ User can reset Device at any time when the registered fingerprint ID is stored.
 
 ### 2. Register One Fingerprint
 
-<b>Command string:</b>
-
-``<C>RegisterOneFp=xxx</C>``
+<b>Command string:</b> ``<C>RegisterOneFp=xxx</C>``
 
 "xxx" is the index to register fingerprint, and index 0 means the first registered fingerprint.
 Host requests Device to register one fingerprint, it will overwrite the stored registered
@@ -67,3 +65,19 @@ fingerprint with the same index. Each registration needs to enroll 3 times to do
 
 1. Device outputs fingerprint enroll and remove instructions to user
 2. Return FINISHED_String when registration is complete, return FAIL_String if enroll is not well enough
+
+### 3. Compare Fingerprint
+
+<b>Command string:</b> ``<C>CompareFingerprint</C>``
+
+Host requests Device to compare fingerprint. If there is no registered fingerprint, Device returns NG_
+String, otherwise it will act as below:
+
+1. Return OK_String
+2. Device outputs fingerprint enroll and remove instructions to user
+3. If compare fails, it return FAIL_String
+
+If compare succeeds, it returns:
+``<R>PASS_0</R>`` <= It matches with the first registered fingerprint.
+``<R>PASS_1</R>`` <= It matches with the second registered fingerprint.
+And so on
