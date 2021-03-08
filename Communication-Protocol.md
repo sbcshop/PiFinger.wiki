@@ -1,7 +1,7 @@
 The default communication is UART(Serial), with also Micro USB type B supported. The default
 configuration parameters of PiFinger UART is as follow:
 
-* Baud rate: 115200
+* Baud rate: 9600
 * Parity: NO
 * Data bits: 8
 * Stop bit: 1
