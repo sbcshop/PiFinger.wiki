@@ -213,3 +213,8 @@ Command String : ``<C>SetActiveMode=1</C>``
 In demo mode, even fingerprint compare fail, it will not clear all registered fingerprint and request user to 
 register again. Device returns OK_String after accepting it.
 
+### Check Firmware version
+Command String : ``<C>GetFWVer</C>``
+
+It shows the device FW version. By default the FW version is 0128, which means version 1.28.
+
