@@ -136,3 +136,65 @@ Command string: ``<C>ClearOneFp=xxx</C>``
 
 Device clear the registered fingerprint with index "xxx"(ID of registered Fingerprint) and the returns OK_String or FAIL_String. Index 0
 means the first registered fingerprint.
+
+### 10. Query Device State
+Command string: ``<C>GetDS</C>``
+
+Device returns PiFinger state by ``<R>DS=HH</R>``, HH is a 2-digit HEX number string, it has 8 bits defined as below:
+
+* Bit 0 – 1: password exists, 0: none
+* Bit 1 – 1: registered fingerprint exists, 0:none
+* Bit 2 – 1: unlocked, 0:locked
+* Bit 3 – 1: Demo mode, 0: Slave modePage 9 Fingerprint 2 click COMMUNICATION PROTOCOL MIKROE V E R. 1.0
+* Bit 4 – 1: Compare error 3 times will clear registered fingerprint in Demo mode, 0: it will not clear registered fingerprint
+* Bit 5 – 1: output system message, 0: don 't output system message
+* Bit 6 – (not used)
+* Bit 7 – 0
+
+### 11. Unlock By Fingerprint
+Command string: ``<C>UnlockCompareFp</C>``
+
+Host requests Device to compare fingerprint in order to unlock device. If there is no registered fingerprint, 
+Device returns NG_String, otherwise Device will respond as below:
+
+1. Return OK_String
+2. Device outputs fingerprint enroll and remove instructions to user
+3. If compare fails, it return FAIL_String. If compare succeeds, it returns
+
+``<R>PASS_0</R>`` - It matches with the first registered fingerprint.
+``<R>PASS_1</R>`` - It matches with the second registered fingerprint
+
+If compare succeeds, Device gets into unlocked state, otherwise it gets into locked state
+
+### 12. Unlock By Password
+Command string: ``<C>UnlockComparePWD=sss</C>``
+
+Host requests Device to check password in order to unlock device. "sss" is the password string to 
+compare. If there is no stored password to compare, it returns NG_String, otherwise it returns OK_String 
+when it compare successfully, or returns NG_String when compare fail.
+
+If compare succeeds, Device gets into unlocked state, otherwise it gets into locked state.
+
+### 13. Query Password
+Command string: ``<C>GetPWD</C>``
+
+If there is no stored password, Device returns NG_String, otherwise it returns ``<R>PWD=sss</R>``, "sss" is 
+the stored password string.
+
+### 14. Set Password
+Command string: ``<C>SetPWD=sss</C>``
+
+"sss" is the password string to set, Device returns OK_String after store it.
+
+### 15. Clear Password
+Command string: ``<C>ClearPWD</C>``
+
+Clear stored password. Device returns OK_String after delete it.
+
+### 16. Lock Device
+Command string: ``<C>LockDevice</C>``
+
+This command will make Device get into locked state immediately, and returns OK_String. But if there is 
+no stored password and no registered fingerprint, Device returns NG_String and will not get into locked 
+state, because under such situation it cannot get into locked state.
+
