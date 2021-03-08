@@ -198,3 +198,18 @@ This command will make Device get into locked state immediately, and returns OK_
 no stored password and no registered fingerprint, Device returns NG_String and will not get into locked 
 state, because under such situation it cannot get into locked state.
 
+### 17. Demo Mode
+
+Command String : ``<C>SetActiveMode=0</C>``
+
+In demo mode, if fingerprint compare fail more than or equal to 3 times, it will clear all registered 
+fingerprint and request user to register again. Device returns OK_String after accepting it. It is default 
+enabled.
+
+### 17. Operation Mode
+
+Command String : ``<C>SetActiveMode=1</C>``
+
+In demo mode, even fingerprint compare fail, it will not clear all registered fingerprint and request user to 
+register again. Device returns OK_String after accepting it.
+
